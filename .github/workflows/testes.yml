@@ -1,0 +1,61 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: Ramo, tag ou commit do meu-bot contra o qual o recurso é compilado (vazio = o padrão)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes do módulo e do recurso
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm test
+
+  encaixe:
+    # O código da janela só existe dentro do app: aqui o compilador do core o compila contra o contrato de lá, como no
+    # empacotamento, e confere o módulo (o modulos.json, com o leitor do app: um módulo só, do add-on e com o id que a
+    # tabela do core espera). As cópias do contrato guardadas neste repositório são comparadas com as do core.
+    # O core é o `main`. Enquanto uma mudança de contrato ainda está num ramo de lá, a variável CORE_REF do
+    # repositório aponta esse ramo; depois do merge, ela é apagada.
+    name: Encaixa no meu-bot
+    runs-on: ubuntu-latest
+    env:
+      CORE_REF: ${{ inputs.core_ref || vars.CORE_REF || 'main' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: recurso
+      - uses: actions/checkout@v5
+        with:
+          repository: diegofornalha/meu-bot
+          ref: ${{ env.CORE_REF }}
+          path: core
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      # Sem os scripts de instalação: o binário do Electron não é baixado, só os tipos dele são usados para compilar.
+      - run: npm ci --ignore-scripts
+        working-directory: core
+      - run: npm run build:main
+        working-directory: core
+      - run: node scripts/recursos.mjs --pasta ../recurso
+        working-directory: core
+      - name: As cópias do contrato são as do core
+        run: |
+          diff core/src/shared/ipc/recurso.ts recurso/contrato/recurso-main.ts
+          diff core/src/renderer/recursos/api.ts recurso/contrato/recurso-pagina.ts

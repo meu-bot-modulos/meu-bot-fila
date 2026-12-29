@@ -1,0 +1,17 @@
+{
+  "id": "fila",
+  "api": 2,
+  "rotulo": "Fila de mensagens",
+  "descricao": "Escreva as próximas mensagens enquanto o agente ainda responde; elas entram na fila e seguem sozinhas, uma de cada vez.",
+  "versao": "0.1.0",
+  "adicional": {
+    "addon": "meu-bot-fila",
+    "icone": "message-square-more",
+    "area": "Conversa",
+    "genero": "a",
+    "falta": "Instale nesta máquina: o módulo já sai ligado, e o que você mandar durante a resposta entra na fila acima da caixa.",
+    "ligado": "Nesta máquina, o que você manda enquanto o agente responde entra na fila acima da caixa.",
+    "desligado": "Ligue o módulo para escrever a próxima mensagem sem esperar a resposta acabar.",
+    "venda": "Sem o adicional, a caixa de escrever espera o agente terminar. Com ele, você escreve as próximas mensagens durante a resposta e elas seguem sozinhas, uma de cada vez."
+  }
+}

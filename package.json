@@ -1,0 +1,15 @@
+{
+  "name": "meu-bot-fila",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fila de mensagens do meu-bot (adicional meu-bot-fila): o módulo que o cartão instala na máquina e o código da janela, que entra no app como recurso.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node compilar.mjs",
+    "test": "npm run build && node --test tests/"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "produto": "meu-bot-fila",
+  "modulos": [
+    {
+      "id": "fila",
+      "rotulo": "Fila de mensagens",
+      "descricao": "Escreva as próximas mensagens enquanto o agente ainda responde: elas esperam numa fila acima da caixa de escrever e seguem sozinhas, uma de cada vez. Vendido à parte no Marketplace.",
+      "versao": "0.1.0",
+      "pasta": "modulo",
+      "instalar": "instalar.sh",
+      "desinstalar": "desinstalar.sh",
+      "categoria": "Conversa",
+      "guia": {
+        "paraQue": "Não esperar a resposta acabar para escrever a próxima mensagem. O que você manda durante a resposta entra numa fila acima da caixa de escrever e sai sozinho, uma mensagem de cada vez, quando o agente termina. É vendido à parte no Marketplace; o teste grátis do Pro já o inclui.",
+        "cuidados": [
+          "A fila vive na janela do app, no seu computador: fechar a conversa ou o app descarta o que esperava nela.",
+          "Ela só anda depois de uma resposta que terminou bem. Se você parar a resposta, ou ela for recusada ou der erro, a fila pausa e espera você.",
+          "A fila leva só texto: com anexo na caixa, a mensagem espera a resposta acabar.",
+          "Vale nas conversas desta máquina. Para ter a fila em outra máquina, instale o módulo nela também.",
+          "Sem a Fila de mensagens na sua conta, o módulo liga, mas a fila não aparece."
+        ],
+        "texto": [
+          "Assine a Fila de mensagens no Marketplace (no teste grátis do Pro ela já vem) e instale o módulo. Instalar já o liga.",
+          "Com ele ligado, mande uma mensagem enquanto o agente responde: ela aparece na fila, acima da caixa de escrever, e segue sozinha quando a resposta termina.",
+          "Cada mensagem da fila tem o ✎, que a devolve à caixa para editar, e o ✕, que a tira da fila. Limpar esvazia a fila.",
+          "Se você parar a resposta, a fila pausa. Mande quando quiser com Enviar agora, ou mande outra mensagem à mão.",
+          "Desligar ou remover o módulo devolve à caixa de escrever o que esperava na fila, e a caixa volta a esperar a resposta acabar."
+        ]
+      },
+      "passos": [
+        {
+          "id": "ligar",
+          "titulo": "Ligue o módulo",
+          "texto": "Instalar já liga; se você o desligou, ligue de novo aqui. Nada fica rodando na máquina: a fila é da janela do app, e o módulo ligado é o que diz ao app para mostrá-la nas conversas desta máquina.",
+          "conclui": "ligado"
+        },
+        {
+          "id": "mandar",
+          "titulo": "Mande durante a resposta",
+          "texto": "Peça algo ao agente e, enquanto ele responde, mande outra mensagem. Ela espera na fila, acima da caixa de escrever, e sai sozinha quando a resposta termina.",
+          "conclui": "manual",
+          "botao": "Já mandei"
+        }
+      ],
+      "requisitos": [
+        "A Fila de mensagens na sua conta, assinada no Marketplace (o teste grátis do Pro já a inclui)",
+        "O meu-bot com o botão Instalar no cartão Fila de mensagens, em Módulos › Adicionais: sem ele, atualize o app"
+      ]
+    }
+  ]
+}
