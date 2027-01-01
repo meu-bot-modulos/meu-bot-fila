@@ -1,5 +1,7 @@
 # Fila de mensagens do meu-bot
 
+[![MBP 1](https://img.shields.io/badge/MBP-1-2f6feb)](https://github.com/meu-bot-modulos/meu-bot-protocol)
+
 Um **adicional** do [meu-bot](https://github.com/diegofornalha/meu-bot): enquanto o agente responde, a caixa de
 escrever segue livre. O que você manda entra numa fila acima da caixa e sai sozinho, uma mensagem de cada vez, quando a
 resposta termina.
